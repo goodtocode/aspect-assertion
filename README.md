@@ -1,17 +1,34 @@
+﻿## .NET support policy
+
+- `.NET 11` is the primary/current development and validation target.
+- Libraries publish compatibility assets for the current .NET release plus the two previous LTS releases supported by this policy. Today that is `net11.0`, `net10.0`, and `net8.0`.
+- When the current .NET release is LTS, publish only the current LTS and the previous LTS.
+- When support rolls forward, retire the oldest TFM in the next major package release after consumer-impact review and CI consumer validation.
+- `net8.0` is retained as legacy LTS compatibility; it is no longer Microsoft-serviced, so new applications must not deploy on .NET 8.
+- Package dependency groups are aligned to each TFM's Microsoft major version. Net10/Net8 consumers are never required to absorb .NET 11 dependencies merely because the package author develops with the current SDK.
 
 # Goodtocode.Assertion
 
-Fluent Assertion aspect-oriented library for .NET Standard 2.0+
+Fluent Assertion aspect-oriented library for modern .NET.
 
 [![NuGet CI/CD](https://github.com/goodtocode/aspect-assertion/actions/workflows/gtc-assertion-nuget.yml/badge.svg)](https://github.com/goodtocode/aspect-assertion/actions/workflows/gtc-assertion-nuget.yml)
+## Compatibility and support
 
-Goodtocode.Assertion is a .NET library providing fluent assertion and validation utilities for C# projects. It enables developers to write expressive, readable, and maintainable assertions for business logic, unit tests, and runtime validation. The library is designed for extensibility and can be integrated into any .NET Standard 2.0+ project.
+| Target framework | Package support | Test coverage |
+| --- | --- | --- |
+| `net8.0` | Supported | Every CI run |
+| `net10.0` | Supported | Every CI run |
+| `net11.0` | Supported | Every CI run |
+
+Only the latest published package version receives fixes. The repository development toolchain is pinned to .NET SDK 11.0.101 in `global.json`; CI also installs the .NET 8 and .NET 10 SDKs used to validate consumers. See [SUPPORT.md](SUPPORT.md) for the support process and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
+Goodtocode.Assertion is a .NET library providing fluent assertion and validation utilities for C# projects. It enables developers to write expressive, readable, and maintainable assertions for business logic, unit tests, and runtime validation. The library is designed for extensibility and can be integrated into any modern .NET project.
 
 ## Features
 - Fluent assertion syntax for clear, readable code
 - Customizable assertion rules and exception handling
 - Assertion scopes for grouping related checks
-- Lightweight, dependency-free, and compatible with .NET Standard 2.0+
+- Lightweight, dependency-free, and compatible with modern .NET
 - Designed for use in both production code and unit tests
 
 ## Quick-Start Steps
@@ -106,7 +123,7 @@ public class AssertionTests
 
 ## Technologies
 - [C# .NET](https://docs.microsoft.com/en-us/dotnet/csharp/)
-- [.NET Standard](https://docs.microsoft.com/en-us/dotnet/standard/)
+- [Supported .NET runtimes](https://dotnet.microsoft.com/en-us/download/dotnet)
 
 ## Version History
 
