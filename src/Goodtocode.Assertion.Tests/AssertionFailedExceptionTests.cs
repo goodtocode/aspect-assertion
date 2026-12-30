@@ -39,7 +39,7 @@ public sealed class AssertionFailedExceptionTests
         var exception = new AssertionFailedException("test");
 
         // Act & Assert
-        Assert.IsInstanceOfType(exception, typeof(Exception));
+        Assert.IsInstanceOfType<Exception>(exception);
     }
 
     [TestMethod]
@@ -60,7 +60,7 @@ public sealed class AssertionFailedExceptionTests
 
         // Assert
         Assert.IsNotNull(caughtException);
-        Assert.IsInstanceOfType(caughtException, typeof(AssertionFailedException));
+        Assert.IsInstanceOfType<AssertionFailedException>(caughtException);
     }
 
     [TestMethod]
